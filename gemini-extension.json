@@ -1,0 +1,10 @@
+{
+  "name": "agent-index",
+  "version": "1.2.1",
+  "description": "Agent Index: read-only GRC and compliance directory — search AI agents, auditors and advisors by certification and country.",
+  "mcpServers": {
+    "agent-index": {
+      "httpUrl": "https://theagentindex.io/api/mcp"
+    }
+  }
+}
