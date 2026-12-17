@@ -67,8 +67,11 @@ if ! jq -e '.result.tools | type == "array"' >/dev/null <<<"$list_result"; then
 fi
 
 tool_count="$(jq -r '.result.tools | length' <<<"$list_result")"
-if ! jq -e '[.result.tools[].name] | index("search_agents") != null' >/dev/null <<<"$list_result"; then
-  echo "tools/list did not include search_agents (tools: ${tool_count})" >&2
+# The hosted server still lists search_agents until its handlers are renamed.
+# After that deploy, tools/list shows find_compliance_tools and search_agents
+# remains a tools/call alias that is not listed.
+if ! jq -e '([.result.tools[].name] | index("find_compliance_tools") != null) or ([.result.tools[].name] | index("search_agents") != null)' >/dev/null <<<"$list_result"; then
+  echo "tools/list did not include find_compliance_tools or search_agents (tools: ${tool_count})" >&2
   exit 1
 fi
 
