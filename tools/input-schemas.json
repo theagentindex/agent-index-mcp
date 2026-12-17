@@ -1,0 +1,374 @@
+{
+  "search_agents": {
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Free-text query over name, vendor, summary, description, categories and frameworks"
+        },
+        "category": {
+          "type": "string",
+          "description": "Agent category slug (compliance, security, risk, privacy, business-ops, code-security, or security-catalog slugs agent-identity, agent-governance, agent-runtime-security, agent-secrets, guardrails-prompt-injection, mcp-gateways-scanners, ai-red-teaming)"
+        },
+        "framework": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Compliance framework filter (AND when multiple). String, comma-separated string, or string array. e.g. SOC 2, or [\"SOC 2\",\"ISO 27001\"]"
+        },
+        "frameworks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Optional extra framework filters, AND-combined with framework. A listing matches only if it has every requested framework."
+        },
+        "pricing_model": {
+          "type": "string",
+          "description": "Pricing model filter, e.g. annual-contract, usage, quote"
+        },
+        "segment": {
+          "type": "string",
+          "description": "Catalog segment. Omit for the main GRC directory. \"agent-security\" for tools that secure or govern AI agents. \"all\" searches both. Default excludes the security catalog."
+        },
+        "fields": {
+          "type": "string",
+          "description": "Fields to return. Default is compact key fields (type, slug, name, url, category, frameworks). Pass \"all\" or a comma-separated list for more."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 25
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "get_agent": {
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "description": "Agent slug, e.g. vanta"
+        }
+      },
+      "required": [
+        "slug"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "search_auditors": {
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Free-text query over firm name, headquarters, frameworks and accreditation bodies"
+        },
+        "framework": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Framework tag filter (AND when multiple). String, comma-separated string, or string array. e.g. SOC 2, or [\"SOC 2\",\"ISO 27001\"]"
+        },
+        "frameworks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Optional extra framework filters, AND-combined with framework. A firm matches only if it has every requested framework."
+        },
+        "accreditation_body": {
+          "type": "string",
+          "description": "Accreditation body, e.g. ANAB, UKAS, PCI SSC QSA, CERT-In"
+        },
+        "country": {
+          "type": "string",
+          "description": "Headquarters or office country (US, United Kingdom, India, …)"
+        },
+        "list": {
+          "type": "string",
+          "description": "Dated snapshot id: soc2-audit-firms, anab-iso-27001, or fedramp-3pao-soc2. Returns that list. Each row uses the same verified flag as other registry snapshots (false when the row is not a Verified listing). Not a ranking."
+        },
+        "fields": {
+          "type": "string",
+          "description": "Fields to return. Default is compact key fields (type, slug, name, url, hq, frameworks, verified, listing_tier). Pass \"all\" or a comma-separated list for more."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 25
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "get_auditor": {
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "description": "Auditor slug, e.g. schellman"
+        }
+      },
+      "required": [
+        "slug"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "compare_agents": {
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "slugs": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": {
+            "type": "string"
+          },
+          "description": "Array of 2–4 agent slugs"
+        }
+      },
+      "required": [
+        "slugs"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "get_alternatives": {
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tool": {
+          "type": "string",
+          "description": "Agent or vendor name, e.g. Vanta"
+        },
+        "slug": {
+          "type": "string",
+          "description": "Agent slug, e.g. vanta"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "search_advisors": {
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Free-text query over firm name, summary, frameworks, services and office countries"
+        },
+        "framework": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Framework tag filter (AND when multiple). Allowed tags match advisors.json (SOC 1, SOC 2, ISO 27001, ISO 27701, ISO 42001, HITRUST, PCI DSS, FedRAMP, CMMC, HIPAA, CERT-In, ISMAP, GovRAMP, DPDP, GDPR, ISO 22301). e.g. FedRAMP, DPDP, or [\"SOC 2\",\"ISO 27001\"]"
+        },
+        "frameworks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Optional extra framework filters, AND-combined with framework"
+        },
+        "service": {
+          "type": "string",
+          "description": "Advisory service filter: readiness, implementation, or vciso"
+        },
+        "country": {
+          "type": "string",
+          "description": "Office country filter (US, India, …). Matches firms that have an office in that country — not headquarters alone."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 25
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "plan_certification": {
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "framework": {
+          "type": "string",
+          "description": "Framework slug or name: fedramp, govramp, soc-2, iso-27001 (or FedRAMP, SOC 2, …)"
+        },
+        "need": {
+          "type": "string",
+          "description": "Optional buyer need, e.g. readiness help, independent assessment, continuous monitoring"
+        },
+        "context": {
+          "type": "string",
+          "description": "Optional free-text context about the organization or stage"
+        },
+        "step_id": {
+          "type": "string",
+          "description": "Optional single step id (scope, documentation, independent-assessment, authorization, report, certification, …). Omit for all steps. Unknown ids return the available step list."
+        }
+      },
+      "required": [
+        "framework"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "request_shortlist": {
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "need_type": {
+          "type": "string",
+          "enum": [
+            "audit",
+            "tool",
+            "consultant",
+            "not_sure"
+          ],
+          "description": "What the buyer needs: audit (audit or certification firm), tool (software or AI tool), consultant (a firm that helps you get ready), or not_sure"
+        },
+        "frameworks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Framework slugs, e.g. soc-2, fedramp, iso-27001"
+        },
+        "description": {
+          "type": "string",
+          "description": "What the buyer needs in free text"
+        },
+        "country": {
+          "type": "string",
+          "description": "Country or region"
+        },
+        "timeline": {
+          "type": "string",
+          "enum": [
+            "exploring",
+            "this-quarter",
+            "this-year",
+            "asap"
+          ],
+          "description": "Buyer timeline"
+        },
+        "email": {
+          "type": "string",
+          "description": "Buyer email (work or personal; personal is flagged, never blocked)"
+        },
+        "consent": {
+          "type": "boolean",
+          "description": "Must be true to accept this exact consent line (same as the website form): \"Stored for review now; shared only with the firms you select once routing opens in January 2027.\" Rejects when false or missing. Stored consent uses that line plus any named firms."
+        },
+        "utm_source": {
+          "type": "string",
+          "description": "Optional campaign source tag (stored on the match-request row when present)"
+        },
+        "utm_campaign": {
+          "type": "string",
+          "description": "Optional campaign name tag (stored on the match-request row when present)"
+        }
+      },
+      "required": [
+        "need_type",
+        "frameworks",
+        "description",
+        "country",
+        "timeline",
+        "email",
+        "consent"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
